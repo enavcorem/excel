@@ -28,35 +28,33 @@ export const COURSE = {
 };
 
 export const CHAPTERS = [
+  // 28.11: האקסל מוביל, הלומדה מלווה. יחידה ds-sN לכל גיליון בחוברת (פתיחה, 🧮, 🆘, 🔑).
+  // הפטור והיחידות הישנות (ds-ch1-u0 … ds-ch3-u4) ירדו מכאן. הקבצים שלהם נשארו ב-chK/.
+  // estMinutes כולל את העבודה בגיליון.
   {
     id: 'ds-ch1', number: 1, title: 'מה שורה אחת', icon: '🧾', colorVar: 'chapter-1', unordered: true,
     units: [
-      { id: 'ds-ch1-exemption', title: 'אתגר פטור: מה שורה אחת', type: 'exemption', icon: '🎯', estMinutes: 6, modulePath: 'ch1/ch1-exemption.js' },
-      { id: 'ds-ch1-u0', title: 'כמה הזמנות היו היום?', type: 'lesson', icon: '🧋', estMinutes: 5, modulePath: 'ch1/ch1-u0-bubble-tea.js' },
-      { id: 'ds-ch1-u1', title: 'מה מייצגת שורה?', type: 'lesson', icon: '🧾', estMinutes: 8, modulePath: 'ch1/ch1-u1-what-is-a-row.js' },
-      { id: 'ds-ch1-u2', title: 'מפתח ומפתח מורכב', type: 'lesson', icon: '🔑', estMinutes: 8, modulePath: 'ch1/ch1-u2-key.js' },
-      { id: 'ds-ch1-u3', title: 'כפילות או מידע שחוזר?', type: 'lesson', icon: '👯', estMinutes: 6, modulePath: 'ch1/ch1-u3-repeat.js' },
-      { id: 'ds-ch1-u4', title: 'שורה לכל שנה', type: 'lesson', icon: '📆', estMinutes: 8, modulePath: 'ch1/ch1-u4-long.js' },
-      { id: 'ds-ch1-quiz', title: 'מבחן פרק: מה שורה אחת', type: 'quiz', icon: '🏁', estMinutes: 7, modulePath: 'ch1/ch1-quiz.js' },
+      { id: 'ds-s0', title: 'גיליון 0: איך עובדים', type: 'lesson', icon: '🧮', estMinutes: 5, modulePath: 'ch1/ds-s0.js' },
+      { id: 'ds-s1', title: 'גיליון 1: כמה הזמנות', type: 'lesson', icon: '🧋', estMinutes: 15, modulePath: 'ch1/ds-s1.js' },
+      { id: 'ds-s2', title: 'גיליון 2: מפתח מורכב', type: 'lesson', icon: '🔑', estMinutes: 15, modulePath: 'ch1/ds-s2.js' },
+      { id: 'ds-s3', title: 'גיליון 3: שורה לכל שנה', type: 'lesson', icon: '📆', estMinutes: 15, modulePath: 'ch1/ds-s3.js' },
+      { id: 'ds-ch1-quiz', title: 'מבחן פרק: מה שורה אחת', type: 'quiz', icon: '🏁', estMinutes: 8, modulePath: 'ch1/ch1-quiz.js' },
     ],
   },
   {
     id: 'ds-ch2', number: 2, title: 'כמה טבלאות', icon: '🔗', colorVar: 'chapter-2', unordered: true,
     units: [
-      { id: 'ds-ch2-u1', title: 'אחד-לרבים', type: 'lesson', icon: '🔗', estMinutes: 6, modulePath: 'ch2/ch2-u1-one-to-many.js' },
-      { id: 'ds-ch2-u2', title: 'לאן מביאים, ומאיפה?', type: 'lesson', icon: '🧲', estMinutes: 8, modulePath: 'ch2/ch2-u2-direction.js' },
-      { id: 'ds-ch2-u3', title: 'מזהה שנראה זהה', type: 'lesson', icon: '🪞', estMinutes: 7, modulePath: 'ch2/ch2-u3-text-id.js' },
-      { id: 'ds-ch2-u4', title: 'שורות מול הזמנות', type: 'lesson', icon: '🍕', estMinutes: 8, modulePath: 'ch2/ch2-u4-rows-orders.js' },
+      { id: 'ds-s4', title: 'גיליון 4: להביא מטבלה אחרת', type: 'lesson', icon: '🔗', estMinutes: 15, modulePath: 'ch2/ds-s4.js' },
+      { id: 'ds-s5', title: 'גיליון 5: מספר או טקסט', type: 'lesson', icon: '🪞', estMinutes: 12, modulePath: 'ch2/ds-s5.js' },
+      { id: 'ds-s6', title: 'גיליון 6: שורות מול הזמנות', type: 'lesson', icon: '🍕', estMinutes: 12, modulePath: 'ch2/ds-s6.js' },
       { id: 'ds-ch2-quiz', title: 'מבחן פרק: כמה טבלאות', type: 'quiz', icon: '🏁', estMinutes: 7, modulePath: 'ch2/ch2-quiz.js' },
     ],
   },
   {
     id: 'ds-ch3', number: 3, title: 'לפצח שאלה', icon: '🧠', colorVar: 'chapter-3', unordered: true,
     units: [
-      { id: 'ds-ch3-u1', title: 'ארבע שאלות לפני נוסחה', type: 'lesson', icon: '🔎', estMinutes: 8, modulePath: 'ch3/ch3-u1-four-questions.js' },
-      { id: 'ds-ch3-u2', title: 'מה המילה רומזת', type: 'lesson', icon: '📖', estMinutes: 7, modulePath: 'ch3/ch3-u2-words.js' },
-      { id: 'ds-ch3-u3', title: 'עמודת עזר: IF עם AND ו-OR', type: 'lesson', icon: '🧩', estMinutes: 8, modulePath: 'ch3/ch3-u3-helper.js' },
-      { id: 'ds-ch3-u4', title: 'שאלות בשני שלבים', type: 'lesson', icon: '🪜', estMinutes: 9, modulePath: 'ch3/ch3-u4-two-steps.js' },
+      { id: 'ds-s7', title: 'גיליון 7: עמודת עזר', type: 'lesson', icon: '🧩', estMinutes: 15, modulePath: 'ch3/ds-s7.js' },
+      { id: 'ds-s8', title: 'גיליון 8: שני שלבים', type: 'lesson', icon: '🪜', estMinutes: 15, modulePath: 'ch3/ds-s8.js' },
       { id: 'ds-ch3-quiz', title: 'מבחן פרק: לפצח שאלה', type: 'quiz', icon: '🏁', estMinutes: 7, modulePath: 'ch3/ch3-quiz.js' },
     ],
   },

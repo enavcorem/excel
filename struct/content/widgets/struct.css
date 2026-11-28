@@ -264,3 +264,52 @@
 
 /* תחנות פרק 4: שורת הקובץ מתחת לסיפור (26.11) */
 .ds-small { font-size: 0.9rem; color: var(--text-muted); }
+
+/* ===== 28.11: 🆘 ו-🔑 ביחידות הגיליון (ds-task.js, code-check.js) ===== */
+:root {
+  --ds-help-bg: #FFFFFF;
+  --ds-almost-bg: #F7F5FC;
+  --ds-found-bg: #E4F7F1;
+  --ds-found-line: #12A47B;
+}
+.ds-help-list { display: flex; flex-direction: column; gap: var(--space-2); }
+.ds-help {
+  background: var(--ds-help-bg);
+  border: 2px solid var(--ds-line);
+  border-radius: var(--radius-md, 12px);
+  padding: var(--space-2) var(--space-3);
+}
+.ds-help > summary, .ds-almost > summary {
+  cursor: pointer;
+  font-size: 1.05rem;
+  padding: var(--space-1) 0;
+  min-height: 32px;
+}
+.ds-help[open] > summary { color: var(--ds-ink-dark); }
+.ds-help-body { line-height: 1.65; }
+.ds-help-body p { margin: var(--space-2) 0; }
+.ds-help-trap {
+  background: var(--ds-warn-bg);
+  border-inline-start: 4px solid var(--ds-warn-line);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 6px;
+}
+.ds-almost {
+  background: var(--ds-almost-bg);
+  border-radius: 8px;
+  padding: var(--space-1) var(--space-3);
+  margin-top: var(--space-2);
+}
+.ds-almost > summary { font-size: 0.95rem; color: var(--ds-ink); }
+.ds-found {
+  margin-top: var(--space-3);
+  background: var(--ds-found-bg);
+  border: 2px solid var(--ds-found-line);
+  border-radius: var(--radius-md, 12px);
+  padding: var(--space-3) var(--space-4);
+  line-height: 1.6;
+}
+.ds-found p { margin: var(--space-1) 0; }
+.ds-found-title { font-weight: 800; font-size: 1.1rem; }
+/* נוסחה ארוכה בתוך 🆘: נשברת בטלפון, במקום לצאת מהכרטיס */
+.ds-help-body code { white-space: normal; overflow-wrap: anywhere; max-width: 100%; display: inline-block; }

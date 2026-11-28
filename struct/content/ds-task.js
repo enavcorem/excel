@@ -23,23 +23,57 @@ export function where(n) {
   return `בחוברת <b>${XL_FILE.replace('.xlsx', '')}</b>, בגיליון <b>${SHEET_NAMES[n]}</b>`;
 }
 
-// שקף אחרון ביחידה שיש לה גיליון. כמו taskSlide בלומדת התאריכים: לא חוסם, רק מזכיר את הסדר.
-// taskSlide(3, 'א–ה', 'מה עושים בגיליון')
+// ===== 28.11: האקסל מוביל, הלומדה מלווה. יחידה ds-sN לכל גיליון: פתיחה, 🧮, 🆘, 🔑 =====
+// החוזה: _עבודת לילה/להבין את הדאטה 28.11/מפת הפרק.md.
+// taskSlide = 🧮 (כאן), helpSlide = 🆘 (כאן), codeSlide = 🔑 (ds-code.js, כי הוא מייבא את calc-key.js).
+
+// 🧮 עכשיו לאקסל. בלי שאלה, ולכן "הבא" פתוח: מי שנתקעת ממשיכה ל-🆘, ומי שסיימה ל-🔑.
+// taskSlide(3, 'א–ה')    (text: שורה נוספת, רשות)
 export function taskSlide(n, rows, text) {
-  const right = { text: `פותחים את גיליון ${SHEET_NAMES[n]}, עושים את המשימות ובודקים שיש ✔`, correct: true };
-  const wrong = [
-    { text: 'ממשיכים ישר ליחידה הבאה בלומדה', correct: false, hint: `רגע, קודם הגיליון. שם מתרגלים על נתונים אמיתיים את מה שלמדנו עכשיו, ורק אחר כך ממשיכים.` },
-    { text: 'מורידים קובץ חדש לכל יחידה', correct: false, hint: 'אין צורך. זה אותו קובץ לפרקים 1–3, ובו גיליון לכל יחידה שיש בה תרגול.' },
-  ];
-  const options = [...wrong];
-  options.splice(n % 3, 0, right);   // התשובה הנכונה לא תמיד באותו מקום
   return {
     blocks: [
       { type: 'text', html: `<h2>🧮 עכשיו לאקסל: גיליון ${SHEET_NAMES[n]}</h2>` },
-      { type: 'text', html: `<div class="ds-task"><b>🧮 ${where(n)}</b>, משימות <b>${rows}</b>.<br>${text}</div>` },
+      { type: 'text', html: `<div class="ds-task"><b>🧮 ${where(n)}</b>, משימות <b>${rows}</b>.${text ? `<br>${text}` : ''}</div>` },
       { type: 'download', file: XL_FILE, label: XL_LABEL, note: 'כבר הורדתם? משתמשים באותו קובץ. נפתח גם בגוגל שיטס' },
-      { type: 'text', html: '<p>✔ בכל המשימות? חוזרים ללומדה, ליחידה הבאה.</p>' },
+      { type: 'text', html: `<ul class="ds-facts">
+          <li>🟨 כותבים בתא הצהוב, ותא הבדיקה שלידו מגיב מיד.</li>
+          <li>✔ נכון. ממשיכים למשימה הבאה.</li>
+          <li>🪤 נפלתם במוקש מוכר. התא אומר את שם המוקש ואת האות, למשל <b>🆘 ← ב</b>.</li>
+          <li>✖ עוד לא. התא נותן רמז, וגם הוא מפנה לאות.</li>
+          <li>🔑 כשכל השורות ✔, מופיע קוד. מקלידים אותו בשקף האחרון של היחידה.</li>
+        </ul>` },
+      { type: 'text', html: n === 0
+        ? '<p class="ds-q">יש ✔ וקוד? השקף הבא מחכה לקוד.</p>'   // בגיליון 0 אין 🆘: משימה אחת, ניסיון
+        : '<p class="ds-q">נתקעתם יותר מ-3 דקות? השקף הבא, 🆘, מסביר כל משימה. כבר יש לכם קוד? שני שקפים קדימה.</p>' },
     ],
-    question: { type: 'mc', prompt: 'מה עושים עכשיו?', options },
+  };
+}
+
+// 🆘 נתקעתם? שקף אחד, בלי שאלה. בלוק <details> לכל משימה, ובתוכו עוד <details> של "כמעט פתרון".
+// helpSlide(1, [{ l: 'ב', title: 'כמה הזמנות', ask: '…', trap: '…', start: '…', almost: '…' }, …])
+// l = האות שתא הבדיקה מפנה אליה (בלומדה: גיליון N ← 🆘 ← l). trap רשות.
+// opts (רשות, לתחנות בפרק 4): heading, lead, footer, before (בלוקים שבאים לפני הכותרת, למשל הסיפור של התחנה).
+export function helpSlide(n, items, opts = {}) {
+  const blocks = items.map((it) => `
+    <details class="ds-help" data-help="${n}-${it.l}">
+      <summary><b>${it.l}</b> · ${it.title}</summary>
+      <div class="ds-help-body">
+        <p><b>מה שואלים:</b> ${it.ask}</p>
+        ${it.trap ? `<p class="ds-help-trap"><b>🪤 המוקש:</b> ${it.trap}</p>` : ''}
+        <p><b>איפה להתחיל:</b> ${it.start}</p>
+        <details class="ds-almost">
+          <summary>כמעט פתרון</summary>
+          <div class="ds-help-body">${it.almost}</div>
+        </details>
+      </div>
+    </details>`).join('');
+  return {
+    blocks: [
+      ...(opts.before || []),
+      { type: 'text', html: `<h2>${opts.heading || `🆘 נתקעתם? גיליון ${n}`}</h2>
+        <p>${opts.lead || 'פותחים רק את המשימה שבה נתקעתם. תא הבדיקה אומר איזו אות. "כמעט פתרון" נותן את הדרך, לא את המספר.'}</p>` },
+      { type: 'text', html: `<div class="ds-help-list">${blocks}</div>` },
+      { type: 'text', html: `<p class="ds-small">${opts.footer || 'הבנתם? חוזרים לגיליון. כשכל השורות ✔, השקף הבא מחכה לקוד.'}</p>` },
+    ],
   };
 }
