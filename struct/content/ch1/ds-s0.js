@@ -2,7 +2,7 @@
 // שקף פתיחה על דרך העבודה (צהוב, ✔/🪤/✖, 🔑, 🆘), הורדה, וקוד. אין שקף 🆘: משימה אחת, ניסיון.
 // המספרים מ-calc-key.js (רץ א, struct_calc.py). לא כותבים מספר ביד.
 
-import { CALC_KEY, TRAPS, TRAP_NAMES } from '../calc-key.js';
+import { CALC_KEY, TRAPS, TRAP_NAMES, WHY } from '../calc-key.js';
 import { XL_FILE, taskSlide } from '../ds-task.js';
 import { codeSlide } from '../ds-code.js';
 
@@ -25,8 +25,10 @@ export default {
   slides: [
     {
       blocks: [
-        { type: 'text', html: `<h1>איך עובדים 🧮</h1>
-          <p>בלומדה הזו <b>האקסל מוביל</b>. עובדים בחוברת <b>${XL_FILE.replace('.xlsx', '')}</b>, גיליון לכל יחידה, והחוברת בודקת את עצמה.</p>` },
+        { type: 'text', html: `<h1>איך עובדים 🧮</h1>` },
+        { type: 'concept', icon: '🌍', title: 'למה זה חשוב',
+          body: `<p>${WHY.s0}</p>` },
+        { type: 'text', html: `<p>בלומדה הזו <b>האקסל מוביל</b>. לכל פרק יש חוברת משלו (כאן: <b>${XL_FILE.replace('.xlsx', '')}</b>), בכל חוברת גיליון לכל יחידה, והחוברת בודקת את עצמה.</p>` },
         { type: 'text', html: `<ul class="ds-facts">
             <li>🟨 <b>תא צהוב</b>: כאן כותבים את התשובה. מספר, מילה, או נוסחה שמחשבת אותה.</li>
             <li>✔ <b>נכון.</b> ממשיכים.</li>

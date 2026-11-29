@@ -3,7 +3,7 @@
 // 🆘: אות לכל משימה, כמו ההפניה בתא הבדיקה (בלומדה: גיליון 1 ← 🆘 ← אות).
 // מספרים: רק CALC_KEY / TRAPS מ-calc-key.js. רוני = לקוחה 8101, ושתי דנה (8102, 8106) כמו ב-struct_calc.py.
 
-import { CALC_KEY, TRAPS } from '../calc-key.js';
+import { CALC_KEY, TRAPS, WHY } from '../calc-key.js';
 import { taskSlide, helpSlide } from '../ds-task.js';
 import { codeSlide } from '../ds-code.js';
 
@@ -30,8 +30,10 @@ export default {
     // 1. פתיחה: חמש הדקות
     {
       blocks: [
-        { type: 'text', html: `<h1>שורה אחת = מה? 🧋</h1>
-          <p>לפני שסופרים, שואלים <b>"מה שורה אחת?"</b>. כאן שורה היא <b>פריט בהזמנה</b>: בקטע הזה, הזמנה 101 של רוני תופסת שתי שורות, תה וטופינג.</p>` },
+        { type: 'text', html: `<h1>שורה אחת = מה? 🧋</h1>` },
+        { type: 'concept', icon: '🌍', title: 'למה זה חשוב',
+          body: `<p>${WHY.s1}</p>` },
+        { type: 'text', html: `<p>לפני שסופרים, שואלים <b>"מה שורה אחת?"</b>. כאן שורה היא <b>פריט בהזמנה</b>: בקטע הזה, הזמנה 101 של רוני תופסת שתי שורות, תה וטופינג.</p>` },
         TEA,
         { type: 'concept', icon: '💡', title: 'שלוש רמות של שורה',
           body: `<ul class="ds-facts">

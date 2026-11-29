@@ -2,8 +2,20 @@
 // שמות הגיליונות = SHEETS ב-_xlsx/struct_calc.py. struct_build.py verify בודק שהם זהים.
 // משנים שם גיליון? משנים בשני המקומות.
 
-export const XL_FILE = 'דף עבודה - להבין את הדאטה.xlsx';
-export const XL_LABEL = 'דף עבודה: להבין את הדאטה';
+// 29.11, בקשת המורה: חוברת לכל פרק. בשיעור אחד לא מסיימים, ובחוברת אחת גדולה קשה למצוא איפה עצרו.
+// אותם שמות וגיליונות כמו CHAPTER_FILES ב-_xlsx/struct_calc.py (struct_build.py verify בודק). כל רשומה בשורה אחת.
+export const XL_FILES = {
+  1: { file: 'להבין את הדאטה - פרק 1.xlsx', label: 'חוברת פרק 1: מה שורה אחת', sheets: [0, 1, 2, 3] },
+  2: { file: 'להבין את הדאטה - פרק 2.xlsx', label: 'חוברת פרק 2: כמה טבלאות', sheets: [4, 5, 6] },
+  3: { file: 'להבין את הדאטה - פרק 3.xlsx', label: 'חוברת פרק 3: לפצח שאלה', sheets: [7, 8] },
+};
+// החוברת שבה נמצא גיליון n
+export function xlOf(n) {
+  return Object.values(XL_FILES).find((x) => x.sheets.includes(n));
+}
+// ליחידות הישנות שעוד מייבאות שם קובץ אחד (לא במניפסט)
+export const XL_FILE = XL_FILES[1].file;
+export const XL_LABEL = XL_FILES[1].label;
 export const CINEMA_FILE = 'חקירה - סרט-נא.xlsx';
 
 export const SHEET_NAMES = {
@@ -18,9 +30,9 @@ export const SHEET_NAMES = {
   8: '8 שני שלבים',
 };
 
-// "בחוברת דף עבודה - להבין את הדאטה, בגיליון 3 שורה לכל שנה"
+// "בחוברת להבין את הדאטה - פרק 1, בגיליון 3 שורה לכל שנה"
 export function where(n) {
-  return `בחוברת <b>${XL_FILE.replace('.xlsx', '')}</b>, בגיליון <b>${SHEET_NAMES[n]}</b>`;
+  return `בחוברת <b>${xlOf(n).file.replace('.xlsx', '')}</b>, בגיליון <b>${SHEET_NAMES[n]}</b>`;
 }
 
 // ===== 28.11: האקסל מוביל, הלומדה מלווה. יחידה ds-sN לכל גיליון: פתיחה, 🧮, 🆘, 🔑 =====
@@ -34,7 +46,7 @@ export function taskSlide(n, rows, text) {
     blocks: [
       { type: 'text', html: `<h2>🧮 עכשיו לאקסל: גיליון ${SHEET_NAMES[n]}</h2>` },
       { type: 'text', html: `<div class="ds-task"><b>🧮 ${where(n)}</b>, משימות <b>${rows}</b>.${text ? `<br>${text}` : ''}</div>` },
-      { type: 'download', file: XL_FILE, label: XL_LABEL, note: 'כבר הורדתם? משתמשים באותו קובץ. נפתח גם בגוגל שיטס' },
+      { type: 'download', file: xlOf(n).file, label: xlOf(n).label, note: 'כבר הורדתם את החוברת של הפרק? ממשיכים באותו קובץ, מאיפה שעצרתם. נפתח גם בגוגל שיטס' },
       { type: 'text', html: `<ul class="ds-facts">
           <li>🟨 כותבים בתא הצהוב, ותא הבדיקה שלידו מגיב מיד.</li>
           <li>✔ נכון. ממשיכים למשימה הבאה.</li>

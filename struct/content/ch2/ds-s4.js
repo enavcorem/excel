@@ -2,7 +2,7 @@
 // מאחד את ch2-u1 (אחד-לרבים) ו-ch2-u2 (לאן מביאים, ומאיפה). לקוחה 1007 = מאיה, כמו ב-struct_calc.py (MAYA).
 // מספרים: רק CALC_KEY / TRAPS מ-calc-key.js. הטבלאות הקטנות בלי סכומים, כדי שלא יסתרו את הגיליון.
 
-import { CALC_KEY, TRAPS } from '../calc-key.js';
+import { CALC_KEY, TRAPS, WHY } from '../calc-key.js';
 import { taskSlide, helpSlide } from '../ds-task.js';
 import { codeSlide } from '../ds-code.js';
 
@@ -30,8 +30,10 @@ export default {
     // 1. פתיחה: חמש הדקות
     {
       blocks: [
-        { type: 'text', html: `<h1>אחד, ורבים 🔗</h1>
-          <p>שתי טבלאות. בלקוחות כל לקוח מופיע <b>פעם אחת</b>. בהזמנות אותו לקוח מופיע <b>בהרבה</b> שורות. המזהה המשותף, "מספר לקוח", מחבר ביניהן.</p>
+        { type: 'text', html: `<h1>אחד, ורבים 🔗</h1>` },
+        { type: 'concept', icon: '🌍', title: 'למה זה חשוב',
+          body: `<p>${WHY.s4}</p>` },
+        { type: 'text', html: `<p>שתי טבלאות. בלקוחות כל לקוח מופיע <b>פעם אחת</b>. בהזמנות אותו לקוח מופיע <b>בהרבה</b> שורות. המזהה המשותף, "מספר לקוח", מחבר ביניהן.</p>
           <p>מידע של "אחד" (עיר, סוג מועדון) יושב פעם אחת, בלקוחות. מביאים אותו <b>אל</b> טבלת ההזמנות, שבה עושים את החישוב.</p>` },
         CUSTOMERS,
         ORDERS,

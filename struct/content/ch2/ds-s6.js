@@ -2,7 +2,7 @@
 // הטבלה הקטנה = הזמנה 68 מ-PIZZA ב-struct_calc.py (3 פריטים, משלוח 15).
 // מספרים: רק CALC_KEY / TRAPS מ-calc-key.js.
 
-import { CALC_KEY, TRAPS } from '../calc-key.js';
+import { CALC_KEY, TRAPS, WHY } from '../calc-key.js';
 import { taskSlide, helpSlide } from '../ds-task.js';
 import { codeSlide } from '../ds-code.js';
 
@@ -27,8 +27,10 @@ export default {
     // 1. פתיחה: חמש הדקות
     {
       blocks: [
-        { type: 'text', html: `<h1>נתון של הזמנה, בכל פריט 🍕</h1>
-          <p>דמי המשלוח שייכים <b>להזמנה</b>: שליח אחד, תשלום אחד. אבל בטבלת פריטים הם כתובים <b>בכל שורה</b> של ההזמנה.</p>` },
+        { type: 'text', html: `<h1>נתון של הזמנה, בכל פריט 🍕</h1>` },
+        { type: 'concept', icon: '🌍', title: 'למה זה חשוב',
+          body: `<p>${WHY.s6}</p>` },
+        { type: 'text', html: `<p>דמי המשלוח שייכים <b>להזמנה</b>: שליח אחד, תשלום אחד. אבל בטבלת פריטים הם כתובים <b>בכל שורה</b> של ההזמנה.</p>` },
         ORDER68,
         { type: 'trap', title: 'מוקש: לסכום את כל העמודה',
           body: 'מי שסוכם את עמודת המשלוח סופר כל משלוח כמספר הפריטים בהזמנה. נתון של הזמנה סוכמים רק בשורה אחת לכל הזמנה: השורה של פריט 1.' },

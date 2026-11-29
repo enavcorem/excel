@@ -2,7 +2,7 @@
 // הטבלאות הקטנות = שתי שורות אמיתיות מ-STUD / COMP_TEXT ב-struct_calc.py (3104 נשמר כמספר, 3105 כטקסט).
 // מספרים: רק CALC_KEY / TRAPS מ-calc-key.js.
 
-import { CALC_KEY, TRAPS } from '../calc-key.js';
+import { CALC_KEY, TRAPS, WHY } from '../calc-key.js';
 import { taskSlide, helpSlide } from '../ds-task.js';
 import { codeSlide } from '../ds-code.js';
 
@@ -29,8 +29,10 @@ export default {
     // 1. פתיחה: חמש הדקות
     {
       blocks: [
-        { type: 'text', html: `<h1>אותו מספר, ולא נמצא 🪞</h1>
-          <p>3105 <b>כמספר</b> ו-"3105" <b>כטקסט</b> נראים אותו דבר. לאקסל הם שני ערכים שונים, ולכן XLOOKUP לא מוצא ומחזיר <span class="ltr">#N/A</span>.</p>
+        { type: 'text', html: `<h1>אותו מספר, ולא נמצא 🪞</h1>` },
+        { type: 'concept', icon: '🌍', title: 'למה זה חשוב',
+          body: `<p>${WHY.s5}</p>` },
+        { type: 'text', html: `<p>3105 <b>כמספר</b> ו-"3105" <b>כטקסט</b> נראים אותו דבר. לאקסל הם שני ערכים שונים, ולכן XLOOKUP לא מוצא ומחזיר <span class="ltr">#N/A</span>.</p>
           <p>הסימן בגיליון עברי: מספר נצמד לימין, ומספר ששמור כטקסט נצמד לשמאל, עם משולש ירוק בפינה. התיקון: <span class="ltr">--</span> (מינוס מינוס) בתוך ה-XLOOKUP, שהופך טקסט כזה למספר. <b>לא מוחקים</b> את השורה.</p>` },
         STUDENTS,
         COMP,
